@@ -75,7 +75,7 @@ Combo «Easing»	выбор кривой для geometry	—
 Пример работы программы
 
 Скриншот 1. Главное окно
-https://screenshots/01-window.png
+![Главное окно](screenshots/01-window.png)
 
 Вывод
 В ходе лабораторной работы освоен механизм анимации свойств Qt. Реализован кастомный SpinnerWidget с пользовательскими свойствами angle и spinColor (Q_PROPERTY + Q_OBJECT), сеттеры которых вызывают update(); бесконечное вращение — QPropertyAnimation (0→360, Linear, loopCount(-1)). Продемонстрированы анимации стандартных свойств (geometry, pos, size) и кастомного (spinColor), разные QEasingCurve (Linear, InOutQuad, OutBounce, OutElastic, OutCubic), группы QParallelAnimationGroup и QSequentialAnimationGroup с QPauseAnimation. Реализованы fade-диалог через windowOpacity (верхний уровень) и уведомление с цепочкой slide→pause→fade через QGraphicsOpacityEffect (дочерний виджет). Показано, что анимации не блокируют GUI-поток: поле-проба принимает ввод во время вращения спиннера и групповых анимаций (работа через QUnifiedTimer в цикле событий, а не блокирующий while/sleep). Логи [CREATE], [SPIN], [COLOR], [GEOM], [GROUP], [DIALOG], [NOTIFY] подтверждают работу механизма.
